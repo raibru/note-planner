@@ -13,8 +13,8 @@ type outDay struct {
 	v string
 }
 
-func PrintYearOverviewSection(year int, days []datatypes.DayInformation, outDir string) (cerr int, err error) {
-	in := "/home/rbr/10_Projekte/gobooklets/proj/assets/tn-passport/TNPassport-Planner-Yearly.png"
+func PrintYearOverviewSection(year int, days []datatypes.DayInformation, outDir string, assetRootDir string) (cerr int, err error) {
+	in := fmt.Sprintf("%s/tn-passport/TNPassport-Planner-Yearly.png", assetRootDir)
 	img, err := gg.LoadImage(in)
 	if err != nil {
 		return 3, err
@@ -48,7 +48,7 @@ func PrintYearOverviewSection(year int, days []datatypes.DayInformation, outDir 
 	return 0, nil
 }
 
-func PrintYearMonthSectionPages(year int, months []datatypes.MonthGroup, ordNr int, outDir string) (cerr int, err error) {
+func PrintYearMonthSectionPages(year int, months []datatypes.MonthGroup, ordNr int, outDir string, assetRootDir string) (cerr int, err error) {
 
 	yearPosX := 414.0 //25.0
 	yearPosY := 10.0
@@ -57,7 +57,7 @@ func PrintYearMonthSectionPages(year int, months []datatypes.MonthGroup, ordNr i
 	dayPosX := 401.0 //12.0
 	dayPosY := 48.0
 
-	in := "/home/rbr/10_Projekte/gobooklets/proj/assets/tn-passport/TNPassport-Yearly-Wide-6.png"
+	in := fmt.Sprintf("%s/tn-passport/TNPassport-Yearly-Wide-6.png", assetRootDir)
 	img, err := gg.LoadImage(in)
 	if err != nil {
 		return 3, err
@@ -116,7 +116,7 @@ func PrintYearMonthSectionPages(year int, months []datatypes.MonthGroup, ordNr i
 	return 0, nil
 }
 
-func PrintYearMonthSectionPage1(year int, months []datatypes.MonthGroup, ordNr int, outDir string) (cerr int, err error) {
+func PrintYearMonthSectionPage1(year int, months []datatypes.MonthGroup, ordNr int, outDir string, assetRootDir string) (cerr int, err error) {
 
 	yearPosX := 414.0 //25.0
 	yearPosY := 10.0
@@ -125,7 +125,7 @@ func PrintYearMonthSectionPage1(year int, months []datatypes.MonthGroup, ordNr i
 	dayPosX := 401.0 //12.0
 	dayPosY := 48.0
 
-	in := "/home/rbr/10_Projekte/gobooklets/proj/assets/tn-passport/TNPassport-Yearly-Wide-1-1.png"
+	in := fmt.Sprintf("%s/tn-passport/TNPassport-Yearly-Wide-1-1.png", assetRootDir)
 	img, err := gg.LoadImage(in)
 	if err != nil {
 		return 3, err
@@ -166,7 +166,7 @@ func PrintYearMonthSectionPage1(year int, months []datatypes.MonthGroup, ordNr i
 	fmt.Printf("... ... print year page %d\n", 1)
 
 	out := fmt.Sprintf("%s/%02d-%04d-%02d-TNPassport-Planner-Yearly.png", outDir, ordNr, year, 1)
-	//out := fmt.Sprintf("/home/rbr/10_Projekte/gobooklets/proj/build/tn-passport/%02d-%04d-%02d-TNPassport-Planner-Yearly.png", ordNr, year, 1)
+	//out := fmt.Sprintf("../build/tn-passport/%02d-%04d-%02d-TNPassport-Planner-Yearly.png", ordNr, year, 1)
 	if err := dc.SavePNG(out); err != nil {
 		return 3, err
 	}
@@ -174,7 +174,7 @@ func PrintYearMonthSectionPage1(year int, months []datatypes.MonthGroup, ordNr i
 	return 0, nil
 }
 
-func PrintYearMonthSectionPage2(year int, months []datatypes.MonthGroup, ordNr int, outDir string) (cerr int, err error) {
+func PrintYearMonthSectionPage2(year int, months []datatypes.MonthGroup, ordNr int, outDir string, assetRootDir string) (cerr int, err error) {
 
 	yearPosX := 25.0
 	yearPosY := 10.0
@@ -183,7 +183,7 @@ func PrintYearMonthSectionPage2(year int, months []datatypes.MonthGroup, ordNr i
 	dayPosX := 12.0
 	dayPosY := 48.0
 
-	in := "/home/rbr/10_Projekte/gobooklets/proj/assets/tn-passport/TNPassport-Yearly-Wide-1-2.png"
+	in := fmt.Sprintf("%s/tn-passport/TNPassport-Yearly-Wide-1-2.png", assetRootDir)
 	img, err := gg.LoadImage(in)
 	if err != nil {
 		return 3, err
@@ -224,7 +224,7 @@ func PrintYearMonthSectionPage2(year int, months []datatypes.MonthGroup, ordNr i
 	fmt.Printf("... ... print year page %d\n", 2)
 
 	out := fmt.Sprintf("%s/%02d-%04d-%02d-TNPassport-Planner-Yearly.png", outDir, ordNr, year, 2)
-	//out := fmt.Sprintf("/home/rbr/10_Projekte/gobooklets/proj/build/tn-passport/%02d-%04d-%02d-TNPassport-Planner-Yearly.png", ordNr, year, 2)
+	//out := fmt.Sprintf("../build/tn-passport/%02d-%04d-%02d-TNPassport-Planner-Yearly.png", ordNr, year, 2)
 	if err := dc.SavePNG(out); err != nil {
 		return 3, err
 	}
@@ -232,9 +232,9 @@ func PrintYearMonthSectionPage2(year int, months []datatypes.MonthGroup, ordNr i
 	return 0, nil
 }
 
-func PrintMonthSectionPage1(year int, months []datatypes.MonthGroup, ordNr int, outDir string) (cerr int, err error) {
+func PrintMonthSectionPage1(year int, months []datatypes.MonthGroup, ordNr int, outDir string, assetRootDir string) (cerr int, err error) {
 
-	in := "/home/rbr/10_Projekte/gobooklets/proj/assets/tn-passport/TNPassport-Planner-Monthly-6-1.png"
+	in := fmt.Sprintf("%s/tn-passport/TNPassport-Planner-Monthly-6-1.png", assetRootDir)
 	img, err := gg.LoadImage(in)
 	if err != nil {
 		return 3, err
@@ -363,7 +363,7 @@ func PrintMonthSectionPage1(year int, months []datatypes.MonthGroup, ordNr int, 
 		}
 
 		out := fmt.Sprintf("%s/%02d-%02d-1-TNPassport-Planner-Monthly.png", outDir, ordNr, month.Month)
-		//out := fmt.Sprintf("/home/rbr/10_Projekte/gobooklets/proj/build/tn-passport/%02d-%02d-1-TNPassport-Planner-Monthly.png", ordNr, month.Month)
+		//out := fmt.Sprintf("../build/tn-passport/%02d-%02d-1-TNPassport-Planner-Monthly.png", ordNr, month.Month)
 		if err := dc.SavePNG(out); err != nil {
 			return 3, err
 		}
@@ -372,8 +372,8 @@ func PrintMonthSectionPage1(year int, months []datatypes.MonthGroup, ordNr int, 
 	return 0, nil
 }
 
-func PrintMonthSectionPage2(year int, months []datatypes.MonthGroup, ordNr int, outDir string) (cerr int, err error) {
-	in := "/home/rbr/10_Projekte/gobooklets/proj/assets/tn-passport/TNPassport-Planner-Monthly-6-2.png"
+func PrintMonthSectionPage2(year int, months []datatypes.MonthGroup, ordNr int, outDir string, assetRootDir string) (cerr int, err error) {
+	in := fmt.Sprintf("%s/tn-passport/TNPassport-Planner-Monthly-6-2.png", assetRootDir)
 	img, err := gg.LoadImage(in)
 	if err != nil {
 		return 3, err
@@ -471,7 +471,7 @@ func PrintMonthSectionPage2(year int, months []datatypes.MonthGroup, ordNr int, 
 		}
 
 		out := fmt.Sprintf("%s/%02d-%02d-2-TNPassport-Planner-Monthly.png", outDir, ordNr, month.Month)
-		//out := fmt.Sprintf("/home/rbr/10_Projekte/gobooklets/proj/build/tn-passport/%02d-%02d-2-TNPassport-Planner-Monthly.png", ordNr, month.Month)
+		//out := fmt.Sprintf("../build/tn-passport/%02d-%02d-2-TNPassport-Planner-Monthly.png", ordNr, month.Month)
 		if err := dc.SavePNG(out); err != nil {
 			return 3, err
 		}

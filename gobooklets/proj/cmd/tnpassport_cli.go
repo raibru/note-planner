@@ -97,7 +97,7 @@ func handleTnPassportParams(cmd *cobra.Command, args []string) (errcode int, err
 				}
 			}
 
-			cerr, err := printer.PrintYearOverviewSection(year, days, outdir)
+			cerr, err := printer.PrintYearOverviewSection(year, days, outdir, assetRootDir)
 			if err != nil {
 				return cerr, err
 			}
@@ -105,14 +105,14 @@ func handleTnPassportParams(cmd *cobra.Command, args []string) (errcode int, err
 			fmt.Println("... generate month per year overview page 1")
 			days := generator.GenerateYearDays(year)
 			months := generator.GroupDaysByMonth(year, days)
-			cerr, err = printer.PrintYearMonthSectionPage1(year, months, 4, outdir)
+			cerr, err = printer.PrintYearMonthSectionPage1(year, months, 4, outdir, assetRootDir)
 			if err != nil {
 				return cerr, err
 			}
 
 			fmt.Println("... finish month per year overview page 1 in year")
 			fmt.Println("... generate month per year overview page 2 in year")
-			cerr, err = printer.PrintYearMonthSectionPage2(year, months, 4, outdir)
+			cerr, err = printer.PrintYearMonthSectionPage2(year, months, 4, outdir, assetRootDir)
 			if err != nil {
 				return cerr, err
 			}
@@ -129,14 +129,14 @@ func handleTnPassportParams(cmd *cobra.Command, args []string) (errcode int, err
 
 			fmt.Println("... generate month overview page 1 in year")
 			months := generator.GroupDaysByMonth(year, days)
-			cerr, err := printer.PrintMonthSectionPage1(year, months, 2, outdir)
+			cerr, err := printer.PrintMonthSectionPage1(year, months, 2, outdir, assetRootDir)
 			if err != nil {
 				return cerr, err
 			}
 
 			fmt.Println("... finish month overview page 1 in year")
 			fmt.Println("... generate month overview page 2 in year")
-			cerr, err = printer.PrintMonthSectionPage2(year, months, 2, outdir)
+			cerr, err = printer.PrintMonthSectionPage2(year, months, 2, outdir, assetRootDir)
 			if err != nil {
 				return cerr, err
 			}

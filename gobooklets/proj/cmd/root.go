@@ -16,6 +16,7 @@ var (
 	dumpDaysByWeek  bool
 	dumpDaysByMonth bool
 	outputDir       string
+	assetRootDir    string
 	cleanImgs       bool
 	prtVersion      bool
 )
@@ -50,7 +51,8 @@ func init() {
 	rootCmd.PersistentFlags().BoolVarP(&dumpDays, "dump-days", "", false, "dump all generated days with formatted output")
 	rootCmd.PersistentFlags().BoolVarP(&dumpDaysByWeek, "dump-weeks", "", false, "dump all generated days grouped by week with formatted output")
 	rootCmd.PersistentFlags().BoolVarP(&dumpDaysByMonth, "dump-months", "", false, "dump all generated days grouped by month with formatted output")
-	rootCmd.PersistentFlags().StringVarP(&outputDir, "output-dir", "O", ".", "Output Directory of formatted files")
+	rootCmd.PersistentFlags().StringVarP(&outputDir, "output-dir", "O", ".", "Output directory of formatted files")
+	rootCmd.PersistentFlags().StringVarP(&assetRootDir, "asset-rootdir", "A", ".", "Asset root directory contains template file")
 	rootCmd.PersistentFlags().BoolVarP(&cleanImgs, "clean-images", "c", false, "clean all created images after booklet build process (default: false)")
 	rootCmd.PersistentFlags().IntVarP(&year, "year", "y", 0, "year to build the booklet (is mandentory)")
 	rootCmd.PersistentFlags().BoolVarP(&prtVersion, "version", "v", false, "display pktdump version")
