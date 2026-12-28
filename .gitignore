@@ -1,4 +1,4 @@
-build
+**/build
 .git
 **/tmp
 **/tags
@@ -8,4 +8,9 @@ build
 *~
 *_dep
 _dep*
+*.pdf
+*.hold
+gobooklet
 artifacts
+gobooklets/booklets
+gobooklets/ongoing
