@@ -40,7 +40,7 @@ func TestGetGermanHolidays(t *testing.T) {
 	// 1. Statischen Feiertag prüfen
 	found_10_03 := false
 	expect_hd_10_03 := time.Date(year, time.October, 3, 0, 0, 0, 0, time.UTC)
-	expect_hd_name_10_03 := "Tag der Deutschen Einheit"
+	expect_hd_name_10_03 := "Tag der DEU Einheit"
 	got_hd_name_10_03 := "unkown"
 	for _, hd := range holidays {
 		if hd.Date.Equal(expect_hd_10_03) && hd.Name == expect_hd_name_10_03 {
@@ -50,7 +50,7 @@ func TestGetGermanHolidays(t *testing.T) {
 		}
 	}
 	if !found_10_03 {
-		t.Errorf("Erwartet 'Tag der Deutschen Einheit' am 03.10., got: %s", got_hd_name_10_03)
+		t.Errorf("Erwartet 'Tag der DEU Einheit' am 03.10., got: %s", got_hd_name_10_03)
 	}
 
 	// 2. Dynamischen Feiertag (Karfreitag 2026 = 03. April) prüfen

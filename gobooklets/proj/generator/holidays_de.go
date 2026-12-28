@@ -51,7 +51,7 @@ func GetGermanHolidays(year int) []Holyday {
 		hds,
 		Holyday{
 			Date: time.Date(year, time.October, 3, 0, 0, 0, 0, time.UTC),
-			Name: "Tag der Deutschen Einheit",
+			Name: "Tag der DEU Einheit",
 		})
 	hds = append(
 		hds,
