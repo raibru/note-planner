@@ -8,6 +8,12 @@ import (
 	"github.com/raibru/gobooklet/generator"
 )
 
+type outDay struct {
+	x float64
+	y float64
+	v string
+}
+
 // PrettyPrint gibt die Tage flach in Tabellenform aus.
 func PrettyPrintByDate(days []datatypes.DayInformation) {
 	if len(days) == 0 {
